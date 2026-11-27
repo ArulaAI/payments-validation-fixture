@@ -417,8 +417,10 @@ If there's a feedback form, three things help us most: what should we cut, what 
 | The assistant stopped after reading its inputs | It is waiting for you. Answer its question; don't restart the skill |
 | A warning about optional grammars | Harmless. Carry on |
 | The Guardian rejects the plan | Stop. Keep the report and tell a coach. Don't add skip flags |
+| Plan stops with "Audit gave no pass, warn or fail verdict" | The audit's reply could not be read. Run `speed plan --feature adaptive-auth` again; the Guardian result is reused, so it is quicker the second time |
 | Plan failed but task files exist | They are from an earlier run. Don't treat them as a new plan |
 | Verify is repairing the plan | Wait for it to finish, then read the diff |
+| Verify ends with "Plan verification FAILED" after 3 fix attempts | Expected when what remains are owner decisions. Open `plan-verification.log`, name the owner of each remaining issue and carry it into Handoff |
 | Python is older than 3.12 | Tell a coach before you continue |
 
 ## Words we use
