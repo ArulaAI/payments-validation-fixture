@@ -83,7 +83,7 @@ Seven documents from different teams describe the new feature. Validate sends al
 
 ### Run
 
-1. In the terminal, run Validate. It takes about 3 minutes and ends with "Validation FAILED", which is expected.
+1. In the terminal, run Validate. It takes about 3 minutes and ends with a count of critical gaps, which is expected.
 
    ```bash
    speed validate specs/
@@ -101,8 +101,7 @@ Seven documents from different teams describe the new feature. Validate sends al
      ✗ specs/tech/adaptive-auth/1-high-value-traveller.md (State Machine, Review item) …
      ✗ specs/tech/adaptive-auth/2-card-testing.md (Merchant notification payload; …)
      ⚠ 19 warning(s)
-   ✗ err   Validation FAILED — fix critical gaps before running 'speed plan'
-   ✗ err   4 critical gap(s) found
+   ✗ err   4 critical gap(s) found — resolve them before running 'speed plan'
    ```
 
    A warning about optional grammars at the start is harmless.

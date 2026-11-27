@@ -8,7 +8,7 @@ against that commit.
 
 | Command | Inputs and effects | What to inspect |
 | --- | --- | --- |
-| `speed validate specs/` | Sends every Markdown file under `specs/` to the Validator in one call and reports where they disagree. Writes `.speed/logs/validation.log`. Ends with "Validation FAILED" when it finds critical gaps | Each finding against its sources; a finding is a claim |
+| `speed validate specs/` | Sends every Markdown file under `specs/` to the Validator in one call and reports where they disagree. Writes `.speed/logs/validation.log`. Ends with "N critical gap(s) found" and exit code 1 when it finds critical gaps | Each finding against its sources; a finding is a claim |
 | `/author-tech-spec adaptive-auth` in Claude Code, `$author-tech-spec adaptive-auth` in Codex | The authoring skill reads the documents, code and both drafts, then works through eight topics. Writes `.speed/authoring/adaptive-auth/` and edits the tech specs only after you approve | `git diff` of both specs before accepting an edit |
 | `speed audit <spec-file>` | Checks one spec against its template and linked documents at four levels: structure, completeness, consistency and size | Status and findings together; `WARN` with exit 0 still has gaps |
 | `speed plan --feature adaptive-auth` | Runs the Guardian and an audit gate, drafts tasks from a code index, then checks coverage and size. May ask `[y/N]` to add tasks for critical coverage gaps. Writes `.speed/features/adaptive-auth/` | Task order, the Gateway tasks, `cross_cutting_concerns.json`, each task's `assumptions` |
