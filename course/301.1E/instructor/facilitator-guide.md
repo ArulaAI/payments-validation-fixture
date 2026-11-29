@@ -18,8 +18,8 @@ today: if a learner starts `speed run`, stop it.
 | 2 Validate | Reaches one verdict on the decline-reason finding (confirmed, partly confirmed or refuted) with file and line citations, and skips findings about `specs/product/payments.md` |
 | 3 Define and Draft | Each topic written as `decided: … \| open: … → owner`. Topic 1: checkout may only cancel; the bank result comes only from our side. No edits to another team's document |
 | 4 Audit | Reads status and findings together. Decides one finding as a correction, an owner, or no action. Does not split a spec because sizing suggested it |
-| 5 Plan | Answers `n` at the coverage prompt when the gaps belong to other repositories. Finds GW-02's new expectation in a Gateway task and the topic 1 rule among the cross-cutting concerns |
-| 6 Verify | Explains why "all requirements covered" and "8 of 14 covered" disagree. Reads the repair diff, including any tasks Verify added |
+| 5 Plan | Answers `n` at the coverage prompt when the gaps belong to other repositories (the prompt may not appear). Finds GW-02's new expectation in a Gateway task. Checks whether the topic 1 rule is among the cross-cutting concerns; in the 29 November run it was not, and noting what is there instead is a full answer |
+| 6 Verify | Explains why "all requirements covered" and "8 of 14 covered" disagree. Reads the repair diff, including any tasks Verify added. Verify can run 15 minutes when it repairs; learners read the first report while the repair runs |
 | 7 Handoff | States what was verified and for which scope, what waits, and who decides each waiting item |
 
 ## Interventions

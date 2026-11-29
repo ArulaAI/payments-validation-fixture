@@ -16,7 +16,7 @@ commit `a8bde62` (see [SPEED version](../README.md#speed-version)).
 git clone course/301.1E/snapshot/fixture.bundle payments-validation-fixture
 cd payments-validation-fixture
 npm test                 # 93 pass
-command -v speed         # the build above, not another install
+type speed              # a path to the build above, not another install or a shell function
 ```
 
 `course/make-snapshot.sh 301.1E` rebuilds the bundle from this branch.

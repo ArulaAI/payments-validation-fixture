@@ -24,6 +24,12 @@ Before teaching, check the following:
 6. Rehearse one complete authoring decision, its reviewed diff, pause and resume.
    Native skill discovery and the initial understanding response have been observed;
    the entire course workflow has not been established by those checks.
+7. Check the machine. Run `type speed`: it must print a path, not "shell function"; a
+   `speed()` function in a shell profile hides the pinned build, even inside Claude Code's
+   own shell. Run `claude auth status` and `claude auth login` if the sign-in ends during
+   the course dates. Keep the laptop on its charger with sleep prevented (`caffeinate -i`
+   on a Mac). In the 29 November run the laptop slept on battery during Plan, and Plan
+   hung for 55 minutes without an error, because SPEED's timeout does not count sleep.
 
 Create a session evidence folder outside the skill's input set, in the repository-root
 shell used for the course commands:
@@ -60,7 +66,7 @@ Course 301-1E takes the adaptive authorization feature from its existing behavio
 a reviewed technical specification and, when the gates and tooling support its scope,
 a verified implementation plan. This script covers the full teaching sequence. Define
 and Draft are its center: the engineer uses the supplied PRDs, design and architecture
-to investigate decisions and write the tech specs. The table lists the commands before
+to investigate decisions and complete the two draft tech specs. The table lists the commands before
 the walkthroughs explain when to use them.
 
 | Step | Command or screen | Why we use it | What it produces |
@@ -137,7 +143,7 @@ from the later implementation acceptance tests.
 
 Show the folder convention in `specs/README.md`. Product and tech files share their
 basenames. Design files describe the checkout and analyst surfaces. Both tech RFCs
-already exist as drafts; the learner will review and develop them.
+already exist as drafts; the learner will review and complete them.
 
 ### Checkpoint and transition
 
@@ -237,9 +243,10 @@ Before using the technical drafts, show their titles and status:
 > give us concrete interfaces to compare with the designs.
 >
 > Their draft status matters. We're going to check their assumptions against the
-> product, architecture and design decisions. Later, in Draft, you'll write the
-> technical specifications from the decisions established in Define. An existing
-> draft doesn't settle an open product or design question.
+> product, architecture and design decisions. Later, in Define and Draft, you'll
+> complete these two drafts with the decisions you make there. You won't write a
+> spec from scratch. An existing draft doesn't settle an open product or design
+> question.
 >
 > Let's use the F2.1 draft to see how one payment reaches a hold.
 
@@ -603,7 +610,7 @@ proposals with the upstream questions and establish which owners have made a dec
 > Engineering checks how those decisions fit the shared gateway and platform
 > constraints. We'll record what is decided and who owns what is still open.
 >
-> Those decisions give us the basis for writing F2.1's scored decisions and step-up
+> Those decisions give us the basis for completing F2.1's scored decisions and step-up
 > specification, and F2.2's dependent detection and attack-operations specification.
 > The existing drafts give us proposals to examine as we do that work.
 >
@@ -1079,8 +1086,12 @@ inspect an incomplete draft; that does not make the draft ready for Plan.
 - **Evidence:** native discovery of this skill was checked in Codex and Claude Code.
   Package checks confirmed the input paths, shared references and questionnaire
   destinations against the installed RFC headings. The live session also reached the
-  initial understanding check and saved its question queue. The complete interview,
-  accepted edits and resume behavior have not yet been trialed.
+  initial understanding check and saved its question queue. On 29 November 2026 a
+  Claude Code run completed the whole interview: eight topics, accepted edits in both
+  RFCs and four session records. On 30 November a new conversation ran
+  `/author-tech-spec adaptive-auth resume`. It checked every input against the saved
+  checksums, found no change and continued at the one open question. The Codex route
+  has not been rehearsed this far.
 - **Before teaching:** rehearse both harness routes through input review, one real
   decision, a reviewed RFC edit, a saved pause and a resumed conversation. Preserve
   the resulting evidence and check that existing IDE edits survive. This script
@@ -1436,6 +1447,13 @@ If Plan failed, retain its evidence and owner request; do not Verify an old task
 though it were the output of the failed run.
 
 ## 6 Verify: 10 minutes
+
+Verify's first check prints its report in about 2 minutes. When it finds critical issues
+it repairs and re-checks up to three times. Every recorded Claude Code run repaired, and
+on 29 November the whole command took 14 minutes, longer than this slot. Teach from the first report
+while the repair runs: the gap between "all requirements covered" and "N of M covered" is
+on screen by then, and `plan-verification.log` is rewritten after every check. Take the
+repair diff into Handoff.
 
 ### Three teaching goals
 

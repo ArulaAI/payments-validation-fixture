@@ -51,12 +51,15 @@ Validate example.
    `coverage.md` under `.speed/authoring/adaptive-auth/`. Add `resume` to the invocation to
    continue. These ignored records and historical reports do **not** come with a fresh
    clone; a fresh invocation creates its own authoring records.
-4. The observed local session paused at the initial understanding check, before an accepted
-   RFC edit. Inspect its evidence, correct or confirm scope, then ask the first unresolved
-   engineering question. The script provides the response prompt. Upstream specs changed
-   during branch reconciliation; recheck recorded digests and reconsider affected questions
-   before accepting the saved diagnosis.
-5. Check that the trainer's `speed` is the pinned build. It plans the whole feature with
+4. If you rehearse on your own machine, delete or move your own
+   `.speed/authoring/adaptive-auth/` before class, or the skill resumes your session
+   instead of starting fresh. On resume it rechecks the recorded digests of every input
+   and reopens any question whose sources changed.
+5. Run `type speed`: it must print a path, not "shell function". Run `claude auth status`;
+   if the sign-in ends during the course dates, run `claude auth login` first. Keep the
+   laptop on its charger with sleep prevented (`caffeinate -i` on a Mac): a laptop that
+   sleeps during Plan hangs it without an error.
+6. Check that the trainer's `speed` is the pinned build. It plans the whole feature with
    `speed plan --feature adaptive-auth`, and Verify checks the plan against the same
    documents. Audit still takes one spec file per run.
 
@@ -64,14 +67,14 @@ Validate example.
 
 The slots are Orient 6, Validate 12, Define and Draft 33, Audit 13, Plan 15, Verify 10,
 Handoff 10 and Close 5 minutes, with introductions and transitions inside the 120. Plan
-takes about 11 minutes by the lab guide's estimate; its longest run in the recorded run took
-about 8. Let it finish.
+takes about 10 minutes (8.5 in the 29 November run). Let it finish. Verify's first report
+appears after about 2 minutes, but its repair passes took the whole command to 14 minutes on
+29 November, beyond its 10-minute slot. Teach from the first report while the repair runs.
 
-The script, skills and static document checks are complete. The recorded run is in
-[rehearsal.md](rehearsal.md); it used Codex as SPEED's provider. The complete interview,
-accepted RFC edits, resume and the end-to-end flow still need a rehearsal with Claude Code.
-Rehearse one sourced decision through a reviewed RFC diff, saved pause and resume, then Audit,
-Plan and Verify. Preserve outputs and owner blockers.
+The script, skills and static document checks are complete. The recorded runs are in
+[rehearsal.md](rehearsal.md). The 29 November run used Claude Code end to end: the whole
+interview, accepted RFC edits, Audit, Plan and Verify. A resume in a new conversation was
+checked on 30 November. The Codex route has not been rehearsed that far.
 
 The assessment packet is handed out at the close and completed after class.
 

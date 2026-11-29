@@ -24,6 +24,17 @@ If you open a new terminal at any point, run the export lines from the setup mes
 cd "$HOME/Lab/301.1E/payments-validation-fixture"
 ```
 
+Check your setup once before you start, in the terminal:
+
+```bash
+type speed            # must print a path ending in /speed, not "shell function"
+claude auth status    # must show "subscriptionType": "team"
+```
+
+If `type speed` says it is a shell function, run `unset -f speed` and the export lines again.
+
+Keep your laptop on its charger. Plan and Verify each run for up to 15 minutes, and a laptop that sleeps during them stops them without an error. On a Mac, leave `caffeinate -i` running in a spare terminal tab for the whole lab.
+
 If you get stuck, ask a coach and tell them the step number and the error.
 
 ---
@@ -77,13 +88,13 @@ Before reading any document, you look at what the system does today. The existin
 
 ### What's happening
 
-Seven documents from different teams describe the new feature. Validate sends all of them to a model at once and asks where they disagree. What comes back is a list of findings. A finding is a claim, not a fact, so you check one against its sources before you act on it.
+Seven documents from different teams describe the new feature, next to the two drafts and some older files. Validate sends every file under `specs/` (14 of them) to a model at once and asks where they disagree. What comes back is a list of findings. A finding is a claim, not a fact, so you check one against its sources before you act on it.
 
 ![How speed validate works](diagrams/validate.svg)
 
 ### Run
 
-1. In the terminal, run Validate. It takes about 3 minutes and ends with a count of critical gaps, which is expected.
+1. In the terminal, run Validate. It takes about 3 minutes and ends with a count of critical gaps, which is expected. Some SPEED builds also print "Validation FAILED" just before the count. That is expected too: it means the documents disagree, not that the command broke.
 
    ```bash
    speed validate specs/
@@ -254,7 +265,7 @@ You wrote the changes, so you are not the best judge of them. Audit is a second 
    speed audit specs/tech/adaptive-auth/2-card-testing.md
    ```
 
-3. In your IDE, compare the **Produces** section of the traveler spec with the **Consumes** section of the card-testing spec. Does the first provide the cancellation behavior the second expects? Check the source even if Audit didn't mention it.
+3. In your IDE, compare the **Produces** section of the traveler spec with the **Consumes** section of the card-testing spec. Is everything the card-testing spec consumes listed, with a signature, in what the traveler spec produces? Start with `StepUpAdapter` and `completeStepUp`, which a block match uses to challenge the cardholder. Check the source even if Audit didn't mention it.
 
 ### Look for
 
@@ -276,7 +287,7 @@ Plan turns both specs into an ordered set of tasks. It works in three passes. Tw
 
 ### Run
 
-1. In the terminal, run Plan. It takes about 11 minutes. Let it finish and don't restart it.
+1. In the terminal, run Plan. It takes about 10 minutes. Let it finish and don't restart it. Keep your laptop plugged in and awake.
 
    ```bash
    speed plan --feature adaptive-auth
@@ -344,7 +355,7 @@ So far only the planner has looked at its own plan. Verify gives it to a separat
 
 ### Run
 
-1. In the terminal, copy the tasks, verify the plan, then compare. Verify usually takes about 2 minutes, longer if it repairs the plan. If the diff prints nothing, Verify didn't change any tasks.
+1. In the terminal, copy the tasks, verify the plan, then compare. The first check takes about 2 minutes. If it finds critical problems, Verify repairs the plan and checks again, up to three times, and the whole run can take 15 minutes. Don't wait for it: once the first "Verification Report" appears, go to step 2 and read it while the repair runs. The `diff` line runs by itself when Verify finishes; read its output then. If the diff prints nothing, Verify didn't change any tasks.
 
    ```bash
    rm -rf .speed/tasks-before-verify && cp -R .speed/features/adaptive-auth/tasks .speed/tasks-before-verify
@@ -369,7 +380,7 @@ So far only the planner has looked at its own plan. Verify gives it to a separat
 
    </details>
 
-2. In your IDE, open `.speed/features/adaptive-auth/logs/plan-verification.log`.
+2. In your IDE, open `.speed/features/adaptive-auth/logs/plan-verification.log`. Verify saves it after every check, so it always holds the latest report. Reopen it when Verify finishes.
 
 ### Look for
 
@@ -410,7 +421,9 @@ If there's a feedback form, three things help us most: what should we cut, what 
 
 | What you see | What to do |
 |---|---|
-| `speed` is missing, or runs the wrong Workbench, in a new terminal | Run the export lines from the setup message again and check `command -v speed` |
+| `speed` is missing, or runs the wrong Workbench, in a new terminal | Run the export lines from the setup message again and check `type speed` |
+| `type speed` says "shell function" | A function in your shell profile is hiding the course build. Run `unset -f speed`, then the export lines again |
+| Plan or Verify has printed nothing new for over 10 minutes | The laptop probably slept. Press Ctrl-C, plug in, and run the same command again. Plan reuses the Guardian and audit results it already has, so it is quicker the second time |
 | "Unparseable output" or a sign-in error | Run `claude auth status`. It must show the team plan. Keep the output and tell a coach |
 | A skill command fails in the shell | Start `claude` first, then type it inside the conversation |
 | The assistant stopped after reading its inputs | It is waiting for you. Answer its question; don't restart the skill |
@@ -418,8 +431,8 @@ If there's a feedback form, three things help us most: what should we cut, what 
 | The Guardian rejects the plan | Stop. Keep the report and tell a coach. Don't add skip flags |
 | Plan stops with "Audit gave no pass, warn or fail verdict" | The audit's reply could not be read. Run `speed plan --feature adaptive-auth` again; the Guardian result is reused, so it is quicker the second time |
 | Plan failed but task files exist | They are from an earlier run. Don't treat them as a new plan |
-| Verify is repairing the plan | Wait for it to finish, then read the diff |
-| Verify ends with "Plan verification FAILED" after 3 fix attempts | Expected when what remains are owner decisions. Open `plan-verification.log`, name the owner of each remaining issue and carry it into Handoff |
+| Verify is repairing the plan | Normal. Read the first report in `plan-verification.log` meanwhile, and the diff when it finishes |
+| Verify ends with "Plan verification FAILED" after 3 fix attempts | A normal result. Open `plan-verification.log` and sort each remaining issue: an owner decision (name the owner) or a defect in a task (name the task). Carry both into Handoff |
 | Python is older than 3.12 | Tell a coach before you continue |
 
 ## Words we use
