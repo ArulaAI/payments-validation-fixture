@@ -10,7 +10,7 @@ technical specs and a verified plan. Nothing is built. 120 minutes, live, hands-
 ## Set up
 
 You need Node 22 or later, Claude Code, and the SPEED build all three courses use,
-commit `a8bde62` (see [SPEED version](../README.md#speed-version)).
+commit `ea31dfd` (see [SPEED version](../README.md#speed-version)).
 
 ```sh
 git clone course/301.1E/snapshot/fixture.bundle payments-validation-fixture

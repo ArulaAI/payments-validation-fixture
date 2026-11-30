@@ -1,6 +1,6 @@
 # 301.1E SPEED command reference
 
-This reference describes the pinned SPEED build, commit `a8bde62` (see
+This reference describes the pinned SPEED build, commit `ea31dfd` (see
 [SPEED version](../../README.md#speed-version)). Every command and behavior below was checked
 against that commit.
 
@@ -21,7 +21,7 @@ before they existed. Some now exist. Each row names the course moment that break
 behavior lands differently, so a change in plan here tells us exactly which part of the
 course to revisit.
 
-Checked against the pinned SPEED build, commit `a8bde62` (see
+Checked against the pinned SPEED build, commit `ea31dfd` (see
 [SPEED version](../../README.md#speed-version)). "Today" describes that commit. **Met**
 means the commit does what the row asks; **Open** means it does not yet.
 

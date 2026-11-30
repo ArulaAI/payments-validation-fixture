@@ -274,7 +274,7 @@ agent below except the Assist engine runs on Opus there. Tool sets come from
 | Plan Verifier | `agents/plan-verifier.md` | `verify` | Opus | Read, Glob, Grep | Specs, task plan and traceability output. Not the Architect's reasoning | Findings, human questions apart from mechanical fixes | No |
 | Plan Fix Agent | inline in `lib/cmd/verify.sh:499` | `verify` repair loop, up to three cycles | Sonnet | **Read, Write, Edit, Glob** | Verifier findings, the specs, task files and the contract | Edited task records and contract | **Yes** |
 
-Call sites: Auditor `lib/cmd/audit.sh:252`, Guardian `lib/shared.sh:147`, every Architect
+Call sites: Auditor `lib/cmd/audit.sh:257`, Guardian `lib/shared.sh:147`, every Architect
 call `lib/cmd/plan.sh:283` (enrich from `:654`, added tasks from `:756`), coverage
 verifier `lib/cmd/plan.sh:357`, Plan Verifier `lib/cmd/verify.sh:401` and `:631`, fix
 agent `lib/cmd/verify.sh:562`.
@@ -294,7 +294,7 @@ agent `lib/cmd/verify.sh:562`.
 - **The Guardian and the Architect remember earlier runs.** The Guardian gets
   `guardian-learnings.json` (`lib/shared.sh:110`). The Architect's codebase context adds
   `architect-learnings.json`, conventions and project knowledge from `.speed/memory/`
-  (`lib/context_bridge.sh:201`). No other agent in this half reads learnings.
+  (`lib/context_bridge.sh:205`). No other agent in this half reads learnings.
 - **The coverage verifier does not write tasks.** It reports gaps and the Architect is
   called a second time to fill them, so some tasks in the final plan were written in
   response to a gap report rather than from the specs.
@@ -366,7 +366,7 @@ Two things the room should see:
 ## SPEED behavior this course depends on
 
 Several stages use SPEED behavior that was built alongside the course. The pinned build,
-commit `a8bde62`, has an architecture spec type, multi-file features and feature-level
+commit `ea31dfd`, has an architecture spec type, multi-file features and feature-level
 `plan`. `audit --feature`, per-file Define tabs and role switching are still open. See
 [`speed-reference.md`](../learner/speed-reference.md) for each behavior, what SPEED does
 today, and the course moment that depends on it.

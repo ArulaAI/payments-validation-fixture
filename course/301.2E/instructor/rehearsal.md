@@ -1,6 +1,6 @@
 # 301.2E rehearsal record
 
-Pinned SPEED source: `a8bde62` (see [SPEED version](../../README.md#speed-version)). The
+Pinned SPEED source: `ea31dfd` (`a8bde62` until 30 November 2026) (see [SPEED version](../../README.md#speed-version)). The
 source manifest at the end of this file holds file hashes at that commit, and the run
 summary records the checks below. The course runs on the 301.1E payments fixture, includes
 Learn and totals 120 minutes.
@@ -238,7 +238,7 @@ The machine-readable record of the run, as it was kept alongside this file.
 
 ## SPEED source manifest
 
-SPEED commit `a8bde62faad732eee456491387e2240c7c9621dd`. The course material cites these files; each hash is the file's SHA-256 at that commit.
+SPEED commit `a8bde62faad732eee456491387e2240c7c9621dd`. The course material cites these files; each hash is the file's SHA-256 at that commit. At the current pin, `ea31dfd63611f8e7ee8e312e6e1d70b9d334220e`, every hash is the same except `lib/context_bridge.sh`, which is `1eef24528862aa3efc489f0953de2624b942583f0f3b9adc4417a222acdd7dcc` there.
 
 | File | SHA-256 |
 | --- | --- |

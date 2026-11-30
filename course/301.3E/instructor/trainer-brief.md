@@ -36,7 +36,7 @@ G1 to G4 are confirm-and-repair. G5 is escalate-only: nobody in the room decides
    from the README run. Keep `facilitator-gap-map.md` out of every learner folder.
 2. Check each machine has Bash 3.2 or later, Node 22 or later, Python 3.11 or later, Git, jq
    and Claude Code signed in.
-3. Check `command -v speed` points at the SPEED checkout at `a8bde62`.
+3. Check `command -v speed` points at the SPEED checkout at `ea31dfd`.
 4. In one clone, run `npm test` (239 pass) and, with `MAIN_BRANCH=baseline`,
    `speed diagnose --feature adaptive-auth --task 2`. It should report signals, not zeros.
 

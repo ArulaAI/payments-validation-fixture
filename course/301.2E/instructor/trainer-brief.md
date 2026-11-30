@@ -14,7 +14,7 @@ integrated, and check what the run teaches future agents.
 | [Fixture continuity](framework.md#fixture-continuity) | The plan and its dependencies |
 | [Facilitator gap map](facilitator-gap-map.md) | The answer key: owner questions the plan carries and what the run surfaces |
 | [Learn](../learner/lab-action-guide.md#5-learn-20-min) | The required feedback-loop exercise |
-| [Reference](../learner/speed-reference.md) | SPEED behavior at `a8bde62` |
+| [Reference](../learner/speed-reference.md) | SPEED behavior at `ea31dfd` |
 | [Recovery](../learner/lab-action-guide.md#3-recover-a-stopped-task-15-min) | The four recovery cases |
 | [Assessment](assessment.md) | Individual packets and rubric |
 | [Facilitator guide](facilitator-guide.md) | Keys, interventions and grading |
@@ -55,7 +55,7 @@ The run's end state after two rounds of Run and Review:
    folder outside it, a copy of `learner/assets/`, and `instructor/checkpoint/after-run.bundle`.
 2. Check each machine has Bash 3.2 or later, Node 22 or later, Python 3.11 or later
    (SPEED's start-up check needs it), Git, jq and Claude Code signed in.
-3. Check `command -v speed` points at the SPEED checkout at `a8bde62`.
+3. Check `command -v speed` points at the SPEED checkout at `ea31dfd`.
 4. In one clone, run `npm test` (93 pass) and `speed status --feature adaptive-auth`
    (10 pending). Run `inspect-handoff.py` and confirm the two expected errors.
 5. Clone the checkpoint once and run `npm test` (186 pass).

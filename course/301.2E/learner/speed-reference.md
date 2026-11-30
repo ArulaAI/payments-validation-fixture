@@ -1,6 +1,6 @@
 # 301.2E SPEED command reference
 
-This reference describes the pinned SPEED build, commit `a8bde62` (see
+This reference describes the pinned SPEED build, commit `ea31dfd` (see
 [SPEED version](../../README.md#speed-version)). It was checked against that commit. The
 trainer holds its source manifest and checks the installed executable and changed
 functions before teaching. Comments and suggested commands are checked against the parser
@@ -164,7 +164,7 @@ changes in the 301.3E handoff.
 
 ## Source anchors
 
-SPEED checkout used for this reference: commit `a8bde62`, with file digests in the manifest.
+SPEED checkout used for this reference: commit `a8bde62`, with file digests in the manifest. At the current pin, `ea31dfd`, every cited file is unchanged except `lib/context_bridge.sh`, whose cited line moved from 348 to 382.
 The preparation and capture utilities are course assets and do not alter that checkout.
 
 | Source | Relevant implementation |

@@ -103,7 +103,7 @@ stages a live run cannot reach in the time.
 
 ### SPEED version
 
-All three courses run one SPEED build: `ArulaAI/workbench`, branch `301`, commit `a8bde62`.
+All three courses run one SPEED build: `ArulaAI/workbench`, branch `301`, commit `ea31dfd`.
 Put that checkout first on `PATH`. Every command, output and source line the material cites
 was checked against it. See [`course/README.md`](course/README.md#speed-version).
 

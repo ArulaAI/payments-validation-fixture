@@ -11,7 +11,7 @@ repair, and escalate what belongs to its owners. 120 minutes, live, hands-on.
 ## Set up
 
 You need Node 22 or later, Python 3.11 or later, jq, Claude Code, and the SPEED build all
-three courses use, commit `a8bde62` (see [SPEED version](../README.md#speed-version)).
+three courses use, commit `ea31dfd` (see [SPEED version](../README.md#speed-version)).
 
 ```sh
 git clone course/301.3E/snapshot/fixture.bundle payments-validation-fixture

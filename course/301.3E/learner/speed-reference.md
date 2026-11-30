@@ -1,6 +1,6 @@
 # 301.3E SPEED command reference
 
-This reference describes the pinned SPEED build, commit `a8bde62` (see
+This reference describes the pinned SPEED build, commit `ea31dfd` (see
 [SPEED version](../../README.md#speed-version)). Every command and behavior below was checked
 against that commit's source.
 

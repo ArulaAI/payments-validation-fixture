@@ -12,7 +12,7 @@ Before teaching, check the following:
    Arrange the IDE and TUI side by side. Use a separate repository-root shell for SPEED
    commands while the authoring conversation remains open.
 2. Check `command -v speed`, follow its symlink and inspect that installation. It must
-   be the pinned SPEED checkout at commit `a8bde62`. The SPEED source lines in this
+   be the pinned SPEED checkout at commit `ea31dfd`. The SPEED source lines in this
    script were checked against that commit. Recheck them after an installation change.
 3. Read the repository instructions, `README.md`, `specs/README.md` and the authoring
    input manifest. Confirm the required inputs and installed RFC template are available.
@@ -81,7 +81,7 @@ the walkthroughs explain when to use them.
 | Verify | `speed verify --feature adaptive-auth` | Check the generated plan against the specifications | Verifier findings, any task-record repairs, and decisions that still need an owner |
 | Handoff | Review the specs, plan and remaining decisions | Give the Execute course a concrete starting point | The checked plan, tech files and open decisions with their owners |
 
-The script uses the pinned SPEED build, commit `a8bde62` (see
+The script uses the pinned SPEED build, commit `ea31dfd` (see
 [SPEED version](../../README.md#speed-version)). Audit and Plan take their scope
 differently there. `speed audit` takes one spec file, so each RFC is audited on its own;
 `speed audit --feature adaptive-auth` stops with a usage error. `speed plan --feature
@@ -209,11 +209,11 @@ Keep the fixture and the installed SPEED source open in separate windows.
 - Fixture: your clone of `course/301.1E/snapshot/fixture.bundle` (see the
   [course README](../README.md)).
 - SPEED implementation used here: the pinned SPEED checkout, `<workbench-checkout>`,
-  commit `a8bde62`.
+  commit `ea31dfd`.
 
 All fixture references below are relative to the fixture root. All SPEED references
 are relative to the SPEED checkout. SPEED line numbers were checked against commit
-`a8bde62`. Fixture line numbers were checked on 11 October 2026; recheck them when
+`ea31dfd`. Fixture line numbers were checked on 11 October 2026; recheck them when
 either checkout changes.
 
 Show fixture `specs/product/adaptive-auth/1-high-value-traveller.md`, **lines 8 to 19**,
@@ -636,7 +636,7 @@ proposals with the upstream questions and establish which owners have made a dec
 - **Current behavior:** the directory route recursively collects Markdown files.
   It does not select a feature bundle or exclude README and template files. Do not
   promise that `--feature adaptive-auth` filters this directory collection.
-- **Source evidence:** SPEED source lines from the pinned build, commit `a8bde62`;
+- **Source evidence:** SPEED source lines from the pinned build, commit `ea31dfd`;
   fixture lines from fixture HEAD `69af0a2` plus its working tree on 11 October 2026.
   The facilitator gap map marks the gaps the current specs have resolved; use the
   current specs for the worked example.
@@ -647,7 +647,7 @@ proposals with the upstream questions and establish which owners have made a dec
   extracts fenced JSON with `parse_agent_json` before its JSON check, so a fence alone
   no longer fails Validate. The historical shell exit code was not independently
   recorded for this draft. Do not claim it was observed.
-- **Pass behavior:** `lib/cmd/project.sh`, **lines 478 to 500**, reads the returned
+- **Pass behavior:** `lib/cmd/project.sh`, **lines 478 to 499**, reads the returned
   status after a syntax check. A pass that lists critical gaps is treated as a fail,
   and a missing or unknown status exits 1. `_require_json` does not validate the
   finding schema. An exit code alone cannot establish that every required check

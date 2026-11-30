@@ -1,6 +1,6 @@
 # 301.1E rehearsal record
 
-Pinned SPEED source: `a8bde62` (see [SPEED version](../../README.md#speed-version)).
+Pinned SPEED source: `ea31dfd` (`a8bde62` until 30 November 2026) (see [SPEED version](../../README.md#speed-version)).
 
 ## How the snapshot was made
 
@@ -101,6 +101,6 @@ no edits.
 ## Not yet run
 
 - Any cohort, and the line numbers quoted in the speaker script.
-- A full run at the pinned `a8bde62` with Claude Code. The 27 November run used `8748096`
-  and the 29 November run `ea31dfd`.
+- A full run at `a8bde62`, the pin before 30 November. The 29 November run used `ea31dfd`,
+  which is now the pin.
 - The whole interview and resume on Codex.

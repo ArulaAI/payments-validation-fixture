@@ -1,6 +1,6 @@
 # 301.3E rehearsal record
 
-Pinned SPEED source: `a8bde62` (see [SPEED version](../../README.md#speed-version)).
+Pinned SPEED source: `ea31dfd` (`a8bde62` until 30 November 2026) (see [SPEED version](../../README.md#speed-version)).
 
 ## How the snapshot was made
 

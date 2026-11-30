@@ -27,7 +27,7 @@ course_handoff="$course_assets/handoff-301-1e.json"
 course_baseline="$(jq -r '.baseline' "$course_handoff")"
 export MAIN_BRANCH="$(jq -r '.target' "$course_handoff")"   # main
 cd "$course_lab"
-command -v speed                                            # the a8bde62 build
+command -v speed                                            # the ea31dfd build
 ```
 
 Keep credentials out of the evidence folder.
@@ -394,7 +394,7 @@ python3 "$course_assets/run-and-record.py" "$course_workspace/learning-context-p
 
 Find the "Learned Patterns" section. In the recorded run it held three entries, and here
 is why. The context bridge chooses learnings by matching the task's `files_to_modify` and
-`files_to_create` (`lib/context_bridge.sh:348`). The plan's tasks list `files_touched`
+`files_to_create` (`lib/context_bridge.sh:382`). The plan's tasks list `files_touched`
 instead, so nothing matched. When nothing matches, the filter falls back to the three
 highest-weight learnings (`lib/learn/synthesize.py:796`). So the agent's notes are not
 scoped to its task, whatever the plan says.

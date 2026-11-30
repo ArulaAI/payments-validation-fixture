@@ -18,12 +18,16 @@ step-up challenge. Its upstream documents are in [`../specs/`](../specs/).
 ## SPEED version
 
 All three courses run one SPEED build: the `ArulaAI/workbench` repository, branch `301`,
-commit `a8bde62`. It plans a whole feature within the task cap in `speed.toml`, and has
-`eval`, `ci` and `plan --defects`, which the later courses need. Put that checkout first
+commit `ea31dfd`. It plans a whole feature within the task cap in `speed.toml`, and has
+`eval`, `ci` and `plan --defects`, which the later courses need. It is the earlier pin,
+`a8bde62`, plus bug fixes: values handed to the context bridge as files, flow and defect
+fixes, an Audit retry when a reply has no readable verdict, and Validate reporting its gaps
+as a count. 301.1E was run end to end on it on 29 November 2026. Every SPEED line the
+material cites was rechecked at this commit on 30 November 2026. Put that checkout first
 on `PATH` and check it before a session:
 
 ```sh
-git -C <workbench-checkout> rev-parse --short HEAD   # a8bde62
+git -C <workbench-checkout> rev-parse --short HEAD   # ea31dfd
 command -v speed                                     # <workbench-checkout>/speed
 ```
 
