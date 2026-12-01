@@ -53,9 +53,13 @@ The run's end state after two rounds of Run and Review:
 
 1. Give each learner or pair a lab folder with the snapshot cloned in it, an empty evidence
    folder outside it, a copy of `learner/assets/`, and `instructor/checkpoint/after-run.bundle`.
-2. Check each machine has Bash 3.2 or later, Node 22 or later, Python 3.11 or later
+2. Check each machine has Bash 3.2 or later, Node 22 or later, Python 3.12 or later
    (SPEED's start-up check needs it), Git, jq and Claude Code signed in.
-3. Check `command -v speed` points at the SPEED checkout at `ea31dfd`.
+3. Check `type speed` prints a path inside the SPEED checkout at `ea31dfd`, not "shell
+   function", and that `SPEED_DIR` points at that checkout. Stage 5 uses `SPEED_DIR`.
+   Do not run `npm install` in any clone: the fixture has no dependencies, and it rewrites
+   `package-lock.json`, so `inspect-handoff.py` then reports a third error.
+   Laptops stay on chargers; on a Mac, run `caffeinate -i` in a spare tab.
 4. In one clone, run `npm test` (93 pass) and `speed status --feature adaptive-auth`
    (10 pending). Run `inspect-handoff.py` and confirm the two expected errors.
 5. Clone the checkpoint once and run `npm test` (186 pass).

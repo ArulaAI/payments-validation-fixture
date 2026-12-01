@@ -10,13 +10,13 @@ hands-on.
 
 ## Set up
 
-You need Node 22 or later, Python 3.11 or later, jq, Claude Code, and the SPEED build all
+You need Node 22 or later, Python 3.12 or later, jq, Claude Code, and the SPEED build all
 three courses use, commit `ea31dfd` (see [SPEED version](../README.md#speed-version)).
 
 ```sh
 git clone course/301.2E/snapshot/fixture.bundle payments-validation-fixture
 cd payments-validation-fixture
-npm test                                   # 93 pass
+npm test                                   # 93 pass; no npm install needed
 speed status --feature adaptive-auth       # 10 tasks, all pending
 ```
 

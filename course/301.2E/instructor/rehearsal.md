@@ -96,7 +96,7 @@ still holds.
 | Test gate | With no test entry in Quality Gates, Run's task gates fall back to `npm test` from `package.json`; Integrate's regression does not | Read the actual Quality Gates section and each gate result |
 | Review | Diffs each task from the commit its Run started from; `--task ID` reviews one task without its description or criteria | Compare Review and Coherence inputs; they now differ |
 | CLI | Global options such as `--feature` are read wherever they appear | Keep one command form in class |
-| Environment | Bash 3.2 or newer; a bundled Python timeout runner on macOS and Linux; Python 3.11 or newer as before | Check the startup dependency check passes on each lab machine |
+| Environment | Bash 3.2 or newer; a bundled Python timeout runner on macOS and Linux; Python 3.12 or newer (SPEED's start-up check) | Check the startup dependency check passes on each lab machine |
 
 Learn sources are unchanged apart from Python selection and path handling.
 

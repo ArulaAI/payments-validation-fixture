@@ -302,7 +302,7 @@ if the code were wrong?
 | --- | --- |
 | `Branch '…' not found` from diagnose or review | Run the branch line from the setup message again: the clone needs local task branches |
 | Diagnose shows `0 signal(s)` for every class | Check `MAIN_BRANCH` is `baseline` in this terminal |
-| `speed` is missing, or runs the wrong Workbench | Run the export lines from the setup message again and check `command -v speed` |
+| `speed` is missing, or runs the wrong Workbench | Run the export lines from the setup message again and check `type speed`. If it says "shell function", run `unset -f speed` first |
 | A command asks a yes/no question | Read it and answer. Do not add `--yes` |
 
 ## Words we use

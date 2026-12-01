@@ -28,7 +28,7 @@ on `PATH` and check it before a session:
 
 ```sh
 git -C <workbench-checkout> rev-parse --short HEAD   # ea31dfd
-command -v speed                                     # <workbench-checkout>/speed
+type speed                                           # <workbench-checkout>/speed, not "shell function"
 ```
 
 A different build can plan differently, word its output differently or reject flags the

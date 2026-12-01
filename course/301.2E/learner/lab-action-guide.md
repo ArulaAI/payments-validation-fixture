@@ -27,8 +27,18 @@ course_handoff="$course_assets/handoff-301-1e.json"
 course_baseline="$(jq -r '.baseline' "$course_handoff")"
 export MAIN_BRANCH="$(jq -r '.target' "$course_handoff")"   # main
 cd "$course_lab"
-command -v speed                                            # the ea31dfd build
+type speed           # must print a path ending in /speed, not "shell function"
+echo "$SPEED_DIR"    # the Workbench checkout at ea31dfd
 ```
+
+If `type speed` says it is a shell function, run `unset -f speed` and the export lines from
+the 301.1E setup again. `SPEED_DIR` comes from those export lines; stage 5 needs it.
+
+Do not run `npm install`. The fixture has no dependencies, and `npm install` rewrites
+`package-lock.json`, which leaves the working tree dirty.
+
+Keep your laptop on its charger. On a Mac, leave `caffeinate -i` running in a spare terminal
+tab: a laptop that sleeps during Run stops its agents without an error.
 
 Keep credentials out of the evidence folder.
 
@@ -50,7 +60,7 @@ jq -s 'map({id,title,status,depends_on,files_touched,agent_model})' .speed/featu
 python3 "$course_assets/inspect-handoff.py" "$course_lab" --handoff "$course_handoff"
 ```
 
-The inspection runs 99 checks and reports two errors. Both are true:
+The inspection runs 97 checks and reports two errors. Both are true:
 
 - Task 10 declares no files. It is the rollout-gates task that Verify's repair added.
 - Verify did not pass. Two critical issues remain, and both are owner questions.
@@ -269,8 +279,9 @@ python3 "$course_assets/run-and-record.py" "$course_workspace/coherence-01" -- \
 
 In the recorded run, Review asked for changes on every task. A task sent back by Review
 returns to **pending**, with the findings stored in its `review_feedback` field. The next
-Run reworks it. Coherence and Integrate then report "No completed tasks", because only
-approved tasks count. Open one task's findings:
+Run reworks it. In the checkpoint, Review, Coherence and Integrate therefore all report
+"No completed tasks", because only finished and approved tasks count. The findings from the
+recorded review are already stored. Open one task's findings:
 
 ```sh
 jq -r '.review_feedback | fromjson | .issues[] | "\(.severity)  \(.file):\(.line)  \(.message)"' \
@@ -343,7 +354,8 @@ python3 "$course_assets/run-and-record.py" "$course_workspace/learn-preview" -- 
 ```
 
 The dry run counts observations and writes nothing. In the recorded run it found 158 and
-warned three times: no coherence data, no validation or security report, and no Architect
+warned four times: no coherence data, no validation or security report, no context directory
+for context effectiveness, and no Architect
 plan for decomposition quality. Each warning is a source Learn could not read.
 
 #### 2 Extract and inspect: 5 minutes
@@ -388,8 +400,7 @@ Now see what a developer agent would receive for task 1, without starting an age
 
 ```sh
 python3 "$course_assets/run-and-record.py" "$course_workspace/learning-context-preview" -- \
-  bash "$course_assets/preview-learning-context.sh" "$(dirname "$(command -v speed)")" \
-  "$PWD" adaptive-auth 1
+  bash "$course_assets/preview-learning-context.sh" "$SPEED_DIR" "$PWD" adaptive-auth 1
 ```
 
 Find the "Learned Patterns" section. In the recorded run it held three entries, and here
@@ -491,7 +502,9 @@ without reading what it was given?
 | `speed retry` says a task is pending, not failed or blocked | Review sent it back; the next Run reworks it |
 | Coherence or Integrate says "No completed tasks" | Nothing is approved yet. Record a blocked admission |
 | Integrate asks a yes/no question | Answer `n` for extraction. Do not pipe an answer or add `--yes` |
-| `speed` is missing, or runs the wrong Workbench | Run the setup exports again and check `command -v speed` |
+| `speed` is missing, or runs the wrong Workbench | Run the setup exports again and check `type speed` |
+| `type speed` says "shell function" | A function in your shell profile is hiding the course build. Run `unset -f speed`, then the export lines again |
+| `inspect-handoff.py` reports a third error, "working tree is clean" | Someone ran `npm install`. Run `git checkout package-lock.json` and inspect again |
 
 ## Words we use
 
