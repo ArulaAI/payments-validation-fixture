@@ -27,7 +27,7 @@ material cites was rechecked at this commit on 30 November 2026. Put that checko
 on `PATH` and check it before a session:
 
 ```sh
-git -C <workbench-checkout> rev-parse --short HEAD   # ea31dfd
+git -C <workbench-checkout> diff --quiet ea31dfd HEAD -- . ":!docs" && echo same-code-as-ea31dfd
 type speed                                           # <workbench-checkout>/speed, not "shell function"
 ```
 
